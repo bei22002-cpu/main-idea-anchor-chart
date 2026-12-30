@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 John Beimfohr. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the main idea — anchor chart and infographic</title>
+<style>
+  :root { --bg:#f3efe6; --ink:#1c1915; --card:#fffdf8; --line:#ddd2c0; --accent:#9a3412; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  header, main { width: min(1100px, calc(100% - 28px)); margin: 0 auto; }
+  header { padding: 22px 0 8px; }
+  h1 { margin:0; font-size: clamp(1.7rem, 4vw, 2.5rem); }
+  nav { display:flex; gap:8px; flex-wrap:wrap; margin: 10px 0; }
+  nav button { border:1px solid var(--line); background:#fff; border-radius: 999px; padding: 7px 12px; font: inherit; cursor:pointer; }
+  nav button.on { background: var(--accent); color:#fff; }
+  section { display:none; }
+  section.on { display:block; }
+  .chart { background: #fffdf8; border: 3px solid #1c1915; border-radius: 8px; padding: 18px; }
+  .chart h2 { margin: 0 0 8px; font-size: 1.8rem; }
+  .order { display:grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+  .chunk { border: 2px solid #1c1915; border-radius: 10px; padding: 10px; min-height: 140px; background: #fff; }
+  .chunk .n { display:inline-block; width: 1.6rem; height: 1.6rem; border-radius: 50%; background:#1c1915; color:#fff; text-align:center; line-height: 1.6rem; font-weight:700; }
+  .example { border-top: 2px dashed #1c1915; margin-top: 12px; padding-top: 10px; }
+  .info { display:grid; grid-template-columns: 1.2fr 0.8fr; gap: 12px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 14px; padding: 14px; }
+  table { width:100%; border-collapse: collapse; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding: 6px; vertical-align: top; }
+  pre, .textonly { white-space: pre-wrap; background:#fff; border:1px solid var(--line); padding: 12px; border-radius: 10px; }
+  .gray .chunk, .gray .chart { filter: grayscale(1); }
+  @media (max-width: 900px) { .order, .info { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Find the main idea of a paragraph</h1>
+    <p>Core idea: The main idea is what the whole paragraph is mostly about, not one small detail. For upper-elementary readers. Wall chart and handout. Common mistakes: picking a detail, or copying the first sentence even when it is not the main idea.</p>
+    <nav id="nav">
+      <button class="on" data-tab="chart" type="button">Anchor chart</button>
+      <button data-tab="info" type="button">Infographic</button>
+      <button data-tab="text" type="button">Text only</button>
+      <button data-tab="access" type="button">Access check</button>
+      <button data-tab="assist" type="button">Assistant</button>
+    </nav>
+  </header>
+  <main>
+    <section id="chart" class="on">
+      <div class="chart" role="img" aria-label="Anchor chart. Title: Find what the whole paragraph is mostly about. Reading order: 1 Ask what the paragraph is mostly about. 2 Underline the idea that most sentences support. 3 Cross out details that tell only one part. 4 Check the first sentence, but do not trust it just because it is first. 5 Say the main idea in your own words. Worked example: a paragraph about bees visiting flowers. The main idea is that bees help flowers make seeds. The detail about yellow pollen is not the main idea.">
+        <h2>Find what the whole paragraph is mostly about</h2>
+        <p>Read left to right, then use the example.</p>
+        <div class="order">
+          <div class="chunk"><span class="n">1</span><p><strong>Ask</strong></p><p>What is this whole paragraph mostly about?</p></div>
+          <div class="chunk"><span class="n">2</span><p><strong>Underline</strong></p><p>Find the idea most sentences support.</p></div>
+          <div class="chunk"><span class="n">3</span><p><strong>Cross out</strong></p><p>Details that tell only one small part.</p></div>
+          <div class="chunk"><span class="n">4</span><p><strong>Check</strong></p><p>The first sentence might help. It is not automatically the main idea.</p></div>
+          <div class="chunk"><span class="n">5</span><p><strong>Say it</strong></p><p>Tell the main idea in your own words.</p></div>
+        </div>
+        <div class="example">
+          <p><strong>Worked example</strong></p>
+          <p>Bees land on flowers to drink nectar. As they move, pollen sticks to their legs. The pollen rubs onto the next flower. That is how many flowers make seeds. Some bees have yellow pollen on them.</p>
+          <p>Most sentences show how bees help flowers make seeds. Yellow pollen is one detail. Main idea: Bees help many flowers make seeds.</p>
+        </div>
+      </div>
+      <p><button id="grayBtn" type="button">Show in grayscale</button></p>
+    </section>
+
+    <section id="info">
+      <div class="info">
+        <div class="card" role="img" aria-label="Infographic. The main idea covers the whole paragraph. A detail covers one part. If you remove a detail, the paragraph still makes sense. If you remove the main idea, the paragraph falls apart. Ask: does this sentence tell the whole point, or only one piece?">
+          <h2>Main idea or detail?</h2>
+          <p>The anchor chart shows the steps. This infographic adds the test students can use when two sentences both look important.</p>
+          <table>
+            <thead><tr><th>If it is the main idea</th><th>If it is a detail</th></tr></thead>
+            <tbody>
+              <tr><td>It covers the whole paragraph.</td><td>It covers one part.</td></tr>
+              <tr><td>Other sentences support it.</td><td>It supports a bigger idea.</td></tr>
+              <tr><td>Without it, the paragraph loses its point.</td><td>Without it, the paragraph still makes sense.</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Quick test:</strong> Does this sentence tell the whole point, or only one piece?</p>
+        </div>
+        <div class="card">
+          <h2>Why this companion exists</h2>
+          <p>Students often stop after finding a true sentence. The infographic asks whether that sentence is the whole point. It uses the same core idea and does not add a new skill.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="text">
+      <h2>Text-only version</h2>
+      <div class="textonly">Find what the whole paragraph is mostly about.
+
+1. Ask: What is this whole paragraph mostly about?
+2. Underline the idea most sentences support.
+3. Cross out details that tell only one small part.
+4. Check the first sentence. It might help. It is not automatically the main idea.
+5. Say the main idea in your own words.
+
+Worked example: Bees land on flowers to drink nectar. As they move, pollen sticks to their legs. The pollen rubs onto the next flower. That is how many flowers make seeds. Some bees have yellow pollen on them.
+Most sentences show how bees help flowers make seeds. Yellow pollen is one detail. Main idea: Bees help many flowers make seeds.
+
+Companion test: The main idea covers the whole paragraph. A detail covers one part. If you remove a detail, the paragraph still makes sense. If you remove the main idea, the paragraph loses its point.</div>
+    </section>
+
+    <section id="access">
+      <h2>Accessibility check</h2>
+      <table>
+        <thead><tr><th>Check</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Alt text</td><td>Both visuals have a text description that includes the steps, the example, and the companion test.</td></tr>
+          <tr><td>Color</td><td>Meaning is in numbers, words, and borders. Color is not the only cue. Grayscale view is on the chart tab.</td></tr>
+          <tr><td>Text size</td><td>Chart titles and steps use large type for a wall or projected view.</td></tr>
+          <tr><td>Reading order</td><td>The chart is numbered 1 to 5, then the example.</td></tr>
+          <tr><td>Text-only version</td><td>The same idea is available with no visual layout.</td></tr>
+          <tr><td>Distance</td><td>Chunks stay short so the chart can be read from a seat if it is printed large.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="assist">
+      <h2>Reusable assistant instructions</h2>
+      <pre>You help me plan an anchor chart and a companion infographic that teach one concept. Use only invented, public, or de-identified material. Never depict real students.
+
+Stage 1: Ask for the audience, the concept, what students should be able to do, where the visual will be used, and common mistakes. Write the core idea in one sentence. Wait.
+
+Stage 2: Propose a title written as an action or a claim, no more than five chunks, one worked example, a visual job for each chunk, a numbered reading order, and a color plan that never carries meaning alone. Wait.
+
+Stage 3: Write the chart text, the companion infographic, alt text, a text-only version, and an accessibility check for contrast, size, color, reading order, and distance.
+
+If a chunk does not teach the core idea, cut it.</pre>
+    </section>
+  </main>
+<script>
+  document.getElementById("nav").onclick = (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b === btn));
+    document.querySelectorAll("main section").forEach(s => s.classList.toggle("on", s.id === btn.dataset.tab));
+  };
+  document.getElementById("grayBtn").onclick = () => {
+    document.getElementById("chart").classList.toggle("gray");
+  };
+</script>
+</body>
+</html>
